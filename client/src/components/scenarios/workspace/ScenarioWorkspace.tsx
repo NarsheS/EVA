@@ -1,3 +1,4 @@
+
 import type { WorkspaceProps } from "../types/WorkspaceProps.type";
 
 import ScenarioHeader from "./ScenarioHeader";
@@ -25,23 +26,25 @@ export default function ScenarioWorkspace({
 
       <ScenarioStats scenario={scenario} />
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
-        <ConversationPanel
-          scenario={scenario}
-          onSendMessage={(content) => onSendMessage(content)}
-        />
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="min-w-0 space-y-6">
+          <ConversationPanel
+            scenario={scenario}
+            onSendMessage={onSendMessage}
+          />
 
-        <ScenarioInfoPanel 
-          scenario={scenario}
-          onUpdate={onUpdateScenarioInfo}
-        />
+          <ScenarioInfoPanel
+            scenario={scenario}
+            onUpdate={onUpdateScenarioInfo}
+          />
 
-        <RelationshipManager
-          scenario={scenario}
-          onUpdate={(relationships) =>
-            onUpdateScenarioInfo({ relationships })
-          }
-        />
+          <RelationshipManager
+            scenario={scenario}
+            onUpdate={(relationships) =>
+              onUpdateScenarioInfo({ relationships })
+            }
+          />
+        </div>
 
         <ScenarioSidebar
           scenario={scenario}
