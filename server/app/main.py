@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.config import settings
+from app.database.session import engine
 
 
 app = FastAPI(
@@ -29,12 +32,22 @@ async def root():
 
 
 @app.get("/api/health")
-async def health():
+def health():
+    database_connected = False
+
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+            database_connected = True
+
+    except SQLAlchemyError:
+        database_connected = False
+
     return {
-        "status": "healthy",
+        "status": "healthy" if database_connected else "degraded",
         "services": {
             "backend": True,
-            "database": False,
+            "database": database_connected,
             "language_model": False,
             "image_generator": False,
         },
